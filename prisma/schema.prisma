@@ -1,0 +1,190 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  username     String   @unique
+  passwordHash String
+  name         String   @default("Admin")
+  createdAt    DateTime @default(now())
+}
+
+model Story {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  description     String   @default("")
+  ownerName       String   @default("Yuni")
+  isPublished     Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  // Device / iOS settings
+  lockWallpaper   String   @default("gradient-midnight")
+  homeWallpaper   String   @default("gradient-aurora")
+  statusTime      String   @default("21:47")
+  statusDate      String   @default("Kamis, 26 November")
+  batteryLevel    Int      @default(37)
+  carrierName     String   @default("Telkomsel")
+  passcodeEnabled Boolean  @default(true)
+  passcodeLength  Int      @default(4)
+  passcode        String   @default("2611")
+  passcodeClue    String   @default("Tanggal dan bulan hari ini (4 angka)")
+  hiddenAlbumPin  String   @default("2611")
+
+  // X (Twitter) profile
+  xDisplayName    String   @default("Yuni")
+  xHandle         String   @default("@yuniaja_")
+  xBio            String   @default("cuma tempat sambat tengah malem.")
+  xAvatar         String   @default("")
+  xFollowers      String   @default("142")
+  xFollowing      String   @default("89")
+
+  // Instagram profile
+  igUsername      String   @default("yuni.prameswari")
+  igDisplayName   String   @default("Yuni Prameswari")
+  igBio           String   @default("jakarta | coffee & midnight drives")
+  igAvatar        String   @default("")
+  igFollowers     String   @default("1.248")
+  igFollowing     String   @default("412")
+
+  lockNotifications LockNotification[]
+  contacts          Contact[]
+  chats             ChatThread[]
+  photos            Photo[]
+  notes             Note[]
+  callLogs          CallLog[]
+  tweets            Tweet[]
+  igPosts           IgPost[]
+  voiceMemos        VoiceMemo[]
+}
+
+model LockNotification {
+  id        String @id @default(cuid())
+  storyId   String
+  story     Story  @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  appName   String @default("Messages") // Messages, Phone, Instagram, X, Notes
+  title     String
+  body      String
+  timeLabel String @default("2m ago")
+  order     Int    @default(0)
+}
+
+model Contact {
+  id           String @id @default(cuid())
+  storyId      String
+  story        Story  @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  name         String
+  phone        String
+  avatar       String @default("")
+  relationship String @default("")
+  bio          String @default("")
+}
+
+model ChatThread {
+  id            String        @id @default(cuid())
+  storyId       String
+  story         Story         @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  name          String
+  avatar        String        @default("")
+  isGroup       Boolean       @default(false)
+  unreadCount   Int           @default(0)
+  lastTimeLabel String        @default("21:45")
+  order         Int           @default(0)
+  messages      ChatMessage[]
+}
+
+model ChatMessage {
+  id          String     @id @default(cuid())
+  threadId    String
+  thread      ChatThread @relation(fields: [threadId], references: [id], onDelete: Cascade)
+  senderName  String
+  isFromOwner Boolean    @default(false)
+  text        String     @default("")
+  imageUrl    String     @default("")
+  timeLabel   String     @default("21:40")
+  dateDivider String     @default("")
+  order       Int        @default(0)
+}
+
+model Photo {
+  id        String @id @default(cuid())
+  storyId   String
+  story     Story  @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  imageUrl  String
+  caption   String @default("")
+  dateLabel String @default("26 Nov 2026")
+  album     String @default("Recents") // Recents, Favorites, Hidden
+  order     Int    @default(0)
+}
+
+model Note {
+  id        String  @id @default(cuid())
+  storyId   String
+  story     Story   @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  title     String
+  content   String
+  dateLabel String  @default("26 Nov 2026, 20:15")
+  isLocked  Boolean @default(false)
+  lockPin   String  @default("")
+  order     Int     @default(0)
+}
+
+model CallLog {
+  id          String @id @default(cuid())
+  storyId     String
+  story       Story  @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  contactName String
+  phoneLabel  String @default("mobile")
+  callType    String @default("missed") // incoming, outgoing, missed
+  timeLabel   String @default("21:30")
+  duration    String @default("")
+  order       Int    @default(0)
+}
+
+model Tweet {
+  id            String  @id @default(cuid())
+  storyId       String
+  story         Story   @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  authorName    String
+  authorHandle  String
+  authorAvatar  String  @default("")
+  content       String
+  imageUrl      String  @default("")
+  timeLabel     String  @default("2h")
+  likesCount    Int     @default(0)
+  retweetsCount Int     @default(0)
+  repliesCount  Int     @default(0)
+  isOwner       Boolean @default(true)
+  order         Int     @default(0)
+}
+
+model IgPost {
+  id           String @id @default(cuid())
+  storyId      String
+  story        Story  @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  imageUrl     String
+  caption      String @default("")
+  likesCount   Int    @default(0)
+  dateLabel    String @default("2 hari yang lalu")
+  commentsJson String @default("[]")
+  order        Int    @default(0)
+}
+
+model VoiceMemo {
+  id            String @id @default(cuid())
+  storyId       String
+  story         Story  @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  title         String
+  dateLabel     String @default("26 Nov 2026")
+  durationLabel String @default("00:42")
+  audioUrl      String @default("")
+  transcript    String @default("")
+  order         Int    @default(0)
+}

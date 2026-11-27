@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+:root {
+  --font-ios: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+}
+
+body {
+  font-family: var(--font-ios);
+  background-color: #09090b;
+  color: #fafafa;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hide scrollbar inside iPhone screen for authentic iOS feel */
+.ios-scroll::-webkit-scrollbar {
+  display: none;
+}
+.ios-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
