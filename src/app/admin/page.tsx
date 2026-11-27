@@ -125,7 +125,7 @@ export default function AdminDashboardPage() {
               <Smartphone className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-sm font-bold sm:text-base">YuniAUAU — Admin</h1>
+              <h1 className="text-sm font-bold sm:text-base">Yuni AU Creator — Admin</h1>
               <p className="text-[11px] text-zinc-400">
                 Kelola cerita AU & isi HP karakter
               </p>

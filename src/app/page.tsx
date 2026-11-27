@@ -23,7 +23,7 @@ export default async function HomePage() {
               <Smartphone className="h-5 w-5" />
             </div>
             <div>
-              <h1 className="text-base font-bold tracking-tight">YuniAUAU</h1>
+              <h1 className="text-base font-bold tracking-tight">Yuni AU Creator</h1>
               <p className="text-[11px] text-zinc-400">Interactive iPhone AU Platform</p>
             </div>
           </div>

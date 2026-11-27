@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "YuniAUAU — Interactive iPhone AU",
+  title: "Yuni AU Creator — Interactive iPhone AU",
   description: "Nikmati cerita AU interaktif langsung dari HP karakter.",
 };
 
