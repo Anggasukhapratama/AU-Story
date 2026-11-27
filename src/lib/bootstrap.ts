@@ -36,7 +36,7 @@ async function runBootstrap() {
   if (storyCount === 0) {
     await prisma.story.create({
       data: {
-        slug: "hp-yuni",
+        slug: "AU-Web",
         title: "HP Yuni — Malam Sebelum Hilang",
         description:
           "HP milik Yuni ditemukan tertinggal di meja kafe jam 21.47. Buka sandinya dan cari tahu apa yang sebenarnya terjadi malam itu.",

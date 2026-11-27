@@ -40,4 +40,4 @@ Di **Settings → Environment Variables**, pastikan variabel berikut terisi:
 ### 5. Deploy!
 Klik **Deploy** (atau **Redeploy** setelah menambah `DATABASE_URL`).
 - Vercel otomatis menjalankan `prisma generate && prisma db push && next build`.
-- Saat pertama kali membuka website (`/` atau `/admin/login`), sistem otomatis membuat akun admin dan 1 cerita demo (`hp-yuni`).
+- Saat pertama kali membuka website (`/` atau `/admin/login`), sistem otomatis membuat akun admin dan 1 cerita demo (`AU-Web`).

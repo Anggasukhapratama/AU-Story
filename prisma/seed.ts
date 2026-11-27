@@ -17,15 +17,15 @@ async function main() {
   });
 
   // 2. Seed demo story if not exists
-  const existing = await prisma.story.findUnique({ where: { slug: "hp-yuni" } });
+  const existing = await prisma.story.findUnique({ where: { slug: "AU-Web" } });
   if (existing) {
-    console.log("Demo story 'hp-yuni' already exists. Skipping seed.");
+    console.log("Demo story 'AU-Web' already exists. Skipping seed.");
     return;
   }
 
   await prisma.story.create({
     data: {
-      slug: "hp-yuni",
+      slug: "AU-Web",
       title: "HP Yuni — Malam Sebelum Hilang",
       description:
         "HP milik Yuni ditemukan tertinggal di meja kafe jam 21.47. Buka sandinya dan cari tahu apa yang sebenarnya terjadi malam itu.",
@@ -440,7 +440,7 @@ async function main() {
     },
   });
 
-  console.log("Seed completed! Admin: admin / admin123 | Demo story: /story/hp-yuni (PIN: 2611)");
+  console.log("Seed completed! Admin: admin / admin123 | Demo story: /story/AU-Web (PIN: 2611)");
 }
 
 main()
