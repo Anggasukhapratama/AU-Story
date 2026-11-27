@@ -139,10 +139,17 @@ export default function IPhoneSimulator({ story, compact = false }: IPhoneSimula
 
   const phoneContainerClass = compact
     ? "relative mx-auto h-[620px] w-[310px] max-w-full sm:h-[700px] sm:w-[340px] overflow-hidden rounded-[44px] sm:rounded-[48px] border-[7px] sm:border-[8px] border-zinc-800 bg-black shadow-2xl ring-1 ring-white/15 select-none"
-    : "relative mx-auto h-[100dvh] w-full overflow-hidden bg-black sm:h-[min(812px,calc(100dvh-96px))] sm:w-[375px] sm:rounded-[52px] sm:border-[9px] sm:border-zinc-800 sm:shadow-[0_25px_80px_rgba(0,0,0,0.75)] sm:ring-1 sm:ring-white/15 select-none";
+    : "relative mx-auto h-full max-h-[820px] w-full max-w-[385px] overflow-hidden rounded-[46px] sm:rounded-[52px] border-[8px] sm:border-[9px] border-zinc-800 bg-black shadow-[0_20px_70px_rgba(0,0,0,0.8)] ring-2 ring-zinc-600/40 select-none";
 
   return (
-    <div className={phoneContainerClass}>
+    <div className={compact ? "relative mx-auto w-fit" : "relative mx-auto flex h-full w-full max-w-[385px] items-center justify-center"}>
+      {/* Realistic Side Hardware Buttons */}
+      <div className="pointer-events-none absolute -left-[3px] top-24 z-0 h-7 w-[3px] rounded-l-sm bg-zinc-600" />
+      <div className="pointer-events-none absolute -left-[3px] top-36 z-0 h-12 w-[3px] rounded-l-sm bg-zinc-600" />
+      <div className="pointer-events-none absolute -left-[3px] top-52 z-0 h-12 w-[3px] rounded-l-sm bg-zinc-600" />
+      <div className="pointer-events-none absolute -right-[3px] top-36 z-0 h-16 w-[3px] rounded-r-sm bg-zinc-600" />
+
+      <div className={phoneContainerClass}>
       {/* Status Bar & Dynamic Island */}
       <div
         className={`pointer-events-none absolute inset-x-0 top-0 z-40 flex items-center justify-between px-6 pt-3 text-[12px] font-semibold ${
@@ -490,6 +497,7 @@ export default function IPhoneSimulator({ story, compact = false }: IPhoneSimula
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </div>
   );
 }
