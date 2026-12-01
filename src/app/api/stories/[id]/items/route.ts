@@ -160,6 +160,25 @@ export async function POST(
         });
         return NextResponse.json({ item }, { status: 201 });
       }
+      case "cctvCameras": {
+        const item = await prisma.cctvCamera.create({
+          data: {
+            storyId,
+            cameraCode: String(data.cameraCode || "CAM-01"),
+            locationName: String(data.locationName || "Lokasi Kamera"),
+            status: String(data.status || "REC"),
+            timestampLabel: String(data.timestampLabel || "26/11/2026 21:08:14"),
+            mediaUrl: String(data.mediaUrl || ""),
+            mediaType: String(data.mediaType || "image"),
+            nightVision: Boolean(data.nightVision ?? true),
+            caption: String(data.caption || ""),
+            isLocked: Boolean(data.isLocked ?? false),
+            lockPin: String(data.lockPin || ""),
+            order: Number(data.order ?? 0),
+          },
+        });
+        return NextResponse.json({ item }, { status: 201 });
+      }
       default:
         return NextResponse.json({ error: "Resource tidak dikenal." }, { status: 400 });
     }
@@ -211,6 +230,9 @@ export async function DELETE(req: NextRequest) {
         break;
       case "voiceMemos":
         await prisma.voiceMemo.delete({ where: { id: itemId } });
+        break;
+      case "cctvCameras":
+        await prisma.cctvCamera.delete({ where: { id: itemId } });
         break;
       default:
         return NextResponse.json({ error: "Resource tidak dikenal." }, { status: 400 });

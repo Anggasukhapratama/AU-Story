@@ -17,6 +17,7 @@ const fullStoryInclude = {
   tweets: { orderBy: { order: "asc" as const } },
   igPosts: { orderBy: { order: "asc" as const } },
   voiceMemos: { orderBy: { order: "asc" as const } },
+  cctvCameras: { orderBy: { order: "asc" as const } },
 };
 
 export async function GET(

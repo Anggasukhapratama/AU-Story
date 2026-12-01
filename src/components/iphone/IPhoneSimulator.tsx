@@ -17,6 +17,7 @@ import {
   Mic,
   Instagram,
   Power,
+  Cctv,
 } from "@/components/icons";
 import type { FullStory } from "@/types/story";
 import { getWallpaperStyle } from "@/lib/wallpapers";
@@ -27,9 +28,10 @@ import PhoneApp from "./apps/PhoneApp";
 import XApp from "./apps/XApp";
 import InstagramApp from "./apps/InstagramApp";
 import VoiceMemosApp from "./apps/VoiceMemosApp";
+import CctvApp from "./apps/CctvApp";
 
 type ScreenMode = "locked" | "passcode" | "home";
-type AppId = "messages" | "photos" | "notes" | "phone" | "x" | "instagram" | "voicememos";
+type AppId = "messages" | "photos" | "notes" | "phone" | "x" | "instagram" | "voicememos" | "cctv";
 
 interface IPhoneSimulatorProps {
   story: FullStory;
@@ -420,6 +422,14 @@ export default function IPhoneSimulator({ story, compact = false }: IPhoneSimula
                   bgClass="bg-zinc-900 text-red-500 ring-1 ring-white/15"
                   icon={<Mic className="h-7 w-7" />}
                 />
+                {/* CCTV */}
+                <AppIcon
+                  label="CCTV"
+                  badge={story.cctvCameras?.filter((c) => c.status !== "OFFLINE").length || 0}
+                  onClick={() => setActiveApp("cctv")}
+                  bgClass="bg-gradient-to-b from-slate-800 to-zinc-950 text-emerald-400 ring-1 ring-emerald-500/30"
+                  icon={<Cctv className="h-7 w-7" />}
+                />
               </div>
             </div>
 
@@ -482,6 +492,7 @@ export default function IPhoneSimulator({ story, compact = false }: IPhoneSimula
             {activeApp === "x" && <XApp story={story} />}
             {activeApp === "instagram" && <InstagramApp story={story} />}
             {activeApp === "voicememos" && <VoiceMemosApp memos={story.voiceMemos} />}
+            {activeApp === "cctv" && <CctvApp cameras={story.cctvCameras || []} />}
 
             {/* iOS Home Indicator Bar to return to Home Screen */}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 z-50 flex justify-center pb-2 pt-3">

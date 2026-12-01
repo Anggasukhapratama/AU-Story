@@ -117,6 +117,22 @@ export interface VoiceMemoItem {
   order: number;
 }
 
+export interface CctvCameraItem {
+  id: string;
+  storyId: string;
+  cameraCode: string;
+  locationName: string;
+  status: string;
+  timestampLabel: string;
+  mediaUrl: string;
+  mediaType: string;
+  nightVision: boolean;
+  caption: string;
+  isLocked: boolean;
+  lockPin: string;
+  order: number;
+}
+
 export interface FullStory {
   id: string;
   slug: string;
@@ -156,4 +172,5 @@ export interface FullStory {
   tweets: TweetItem[];
   igPosts: IgPostItem[];
   voiceMemos: VoiceMemoItem[];
+  cctvCameras: CctvCameraItem[];
 }

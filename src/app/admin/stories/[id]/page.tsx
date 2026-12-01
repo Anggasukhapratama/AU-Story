@@ -19,6 +19,7 @@ import {
   Mic,
   CheckCircle2,
   X,
+  Cctv,
 } from "@/components/icons";
 import type { FullStory } from "@/types/story";
 import { WALLPAPER_PRESETS } from "@/lib/wallpapers";
@@ -32,7 +33,8 @@ type TabKey =
   | "phone"
   | "x"
   | "instagram"
-  | "voicememos";
+  | "voicememos"
+  | "cctv";
 
 export default function StoryEditorPage({
   params,
@@ -60,6 +62,18 @@ export default function StoryEditorPage({
   const [tweetForm, setTweetForm] = useState({ authorName: "", authorHandle: "", content: "", imageUrl: "", timeLabel: "1h", likesCount: 12, retweetsCount: 2, repliesCount: 1 });
   const [igForm, setIgForm] = useState({ imageUrl: "", caption: "", likesCount: 120, dateLabel: "2 jam yang lalu", commentUser: "", commentText: "" });
   const [memoForm, setMemoForm] = useState({ title: "", dateLabel: "26 Nov 2026", durationLabel: "00:35", audioUrl: "", transcript: "" });
+  const [cctvForm, setCctvForm] = useState({
+    cameraCode: "CAM-01",
+    locationName: "",
+    status: "REC",
+    timestampLabel: "26/11/2026 21:08:14",
+    mediaUrl: "",
+    mediaType: "image",
+    nightVision: true,
+    caption: "",
+    isLocked: false,
+    lockPin: "",
+  });
 
   const loadStory = async () => {
     const res = await fetch(`/api/stories/${id}`);
@@ -186,6 +200,7 @@ export default function StoryEditorPage({
     { key: "x", label: "X", icon: <span className="text-xs font-black">𝕏</span> },
     { key: "instagram", label: "Instagram", icon: <Instagram className="h-3.5 w-3.5" /> },
     { key: "voicememos", label: "Voice", icon: <Mic className="h-3.5 w-3.5" /> },
+    { key: "cctv", label: "CCTV", icon: <Cctv className="h-3.5 w-3.5" /> },
   ];
 
   return (
@@ -1306,6 +1321,219 @@ export default function StoryEditorPage({
                     className="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white"
                   >
                     + Tambah Rekaman
+                  </button>
+                </div>
+              </div>
+            </SectionCard>
+          )}
+
+          {/* TAB 9: CCTV */}
+          {tab === "cctv" && (
+            <SectionCard title="Kamera CCTV (Monitor Keamanan)">
+              <div className="space-y-2.5">
+                {(story.cctvCameras || []).map((cam) => (
+                  <div
+                    key={cam.id}
+                    className="flex items-start justify-between gap-3 rounded-xl border border-zinc-800 bg-zinc-950 p-3 text-xs"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-400">
+                          {cam.cameraCode}
+                        </span>
+                        <span
+                          className={`rounded px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                            cam.status === "OFFLINE"
+                              ? "bg-zinc-800 text-zinc-400"
+                              : "bg-red-500/20 text-red-400"
+                          }`}
+                        >
+                          {cam.status}
+                        </span>
+                        {cam.isLocked && (
+                          <span className="text-[10px] text-amber-400">
+                            🔒 PIN: {cam.lockPin}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1 font-bold text-white">{cam.locationName}</p>
+                      <p className="mt-0.5 font-mono text-[10px] text-zinc-500">
+                        {cam.timestampLabel} · {cam.mediaType.toUpperCase()}
+                      </p>
+                      {cam.caption && (
+                        <p className="mt-1 line-clamp-2 text-zinc-400">{cam.caption}</p>
+                      )}
+                    </div>
+                    <button
+                      onClick={() => deleteItem("cctvCameras", cam.id)}
+                      className="text-zinc-500 hover:text-red-400"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-5 space-y-3 border-t border-zinc-800 pt-4">
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <Field label="Kode Kamera">
+                    <input
+                      className={inputCls}
+                      placeholder="CAM-01"
+                      value={cctvForm.cameraCode}
+                      onChange={(e) =>
+                        setCctvForm({ ...cctvForm, cameraCode: e.target.value })
+                      }
+                    />
+                  </Field>
+                  <Field label="Status Kamera">
+                    <select
+                      className={inputCls}
+                      value={cctvForm.status}
+                      onChange={(e) =>
+                        setCctvForm({ ...cctvForm, status: e.target.value })
+                      }
+                    >
+                      <option value="REC">REC (Merekam)</option>
+                      <option value="LIVE">LIVE (Langsung)</option>
+                      <option value="OFFLINE">OFFLINE (No Signal)</option>
+                    </select>
+                  </Field>
+                  <Field label="Timestamp di Layar CCTV">
+                    <input
+                      className={inputCls}
+                      placeholder="26/11/2026 21:08:14"
+                      value={cctvForm.timestampLabel}
+                      onChange={(e) =>
+                        setCctvForm({ ...cctvForm, timestampLabel: e.target.value })
+                      }
+                    />
+                  </Field>
+                </div>
+
+                <Field label="Nama Lokasi Kamera *">
+                  <input
+                    className={inputCls}
+                    placeholder="Contoh: Kopi Senja — Pintu Masuk / Lorong Kos Lt. 2"
+                    value={cctvForm.locationName}
+                    onChange={(e) =>
+                      setCctvForm({ ...cctvForm, locationName: e.target.value })
+                    }
+                  />
+                </Field>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Field label="Tipe Media">
+                    <select
+                      className={inputCls}
+                      value={cctvForm.mediaType}
+                      onChange={(e) =>
+                        setCctvForm({ ...cctvForm, mediaType: e.target.value })
+                      }
+                    >
+                      <option value="image">Foto / Tangkapan CCTV</option>
+                      <option value="video">Video Rekaman (MP4/WebM)</option>
+                    </select>
+                  </Field>
+                  <Field label="URL Foto/Video atau Upload">
+                    <input
+                      className={inputCls}
+                      placeholder="https://... atau klik upload di bawah"
+                      value={cctvForm.mediaUrl}
+                      onChange={(e) =>
+                        setCctvForm({ ...cctvForm, mediaUrl: e.target.value })
+                      }
+                    />
+                    <UploadButton
+                      label={
+                        cctvForm.mediaUrl
+                          ? "Media Terpasang ✓"
+                          : "Upload Foto / Video (Maks 4MB)"
+                      }
+                      accept="image/*,video/*"
+                      onUpload={async (file) => {
+                        const url = await uploadFile(file);
+                        if (url) {
+                          const isVid = file.type.startsWith("video/");
+                          setCctvForm({
+                            ...cctvForm,
+                            mediaUrl: url,
+                            mediaType: isVid ? "video" : "image",
+                          });
+                        }
+                      }}
+                    />
+                  </Field>
+                </div>
+
+                <Field label="Catatan Kejadian / Clue di Bawah Monitor">
+                  <textarea
+                    rows={2}
+                    className={inputCls}
+                    placeholder="Contoh: Terlihat seseorang keluar lewat pintu belakang jam 21:25..."
+                    value={cctvForm.caption}
+                    onChange={(e) =>
+                      setCctvForm({ ...cctvForm, caption: e.target.value })
+                    }
+                  />
+                </Field>
+
+                <div className="flex flex-wrap items-center gap-4">
+                  <label className="flex items-center gap-2 text-xs text-zinc-300">
+                    <input
+                      type="checkbox"
+                      checked={cctvForm.nightVision}
+                      onChange={(e) =>
+                        setCctvForm({ ...cctvForm, nightVision: e.target.checked })
+                      }
+                    />
+                    Aktifkan Efek Night Vision (Hijau CCTV)
+                  </label>
+                  <label className="flex items-center gap-2 text-xs text-zinc-300">
+                    <input
+                      type="checkbox"
+                      checked={cctvForm.isLocked}
+                      onChange={(e) =>
+                        setCctvForm({ ...cctvForm, isLocked: e.target.checked })
+                      }
+                    />
+                    Kunci Kamera dengan PIN
+                  </label>
+                  {cctvForm.isLocked && (
+                    <input
+                      className="w-32 rounded-xl border border-zinc-700 bg-zinc-950 px-3 py-1.5 text-xs text-white"
+                      placeholder="PIN (mis: 2611)"
+                      value={cctvForm.lockPin}
+                      onChange={(e) =>
+                        setCctvForm({ ...cctvForm, lockPin: e.target.value })
+                      }
+                    />
+                  )}
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      if (!cctvForm.locationName) return;
+                      const nextNum = (story.cctvCameras?.length || 0) + 1;
+                      await addItem("cctvCameras", {
+                        ...cctvForm,
+                        order: story.cctvCameras?.length || 0,
+                      });
+                      setCctvForm({
+                        cameraCode: `CAM-0${nextNum + 1}`,
+                        locationName: "",
+                        status: "REC",
+                        timestampLabel: "26/11/2026 21:15:00",
+                        mediaUrl: "",
+                        mediaType: "image",
+                        nightVision: true,
+                        caption: "",
+                        isLocked: false,
+                        lockPin: "",
+                      });
+                    }}
+                    className="ml-auto rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500"
+                  >
+                    + Tambah Kamera CCTV
                   </button>
                 </div>
               </div>

@@ -266,6 +266,36 @@ async function runBootstrap() {
             },
           ],
         },
+        cctvCameras: {
+          create: [
+            {
+              cameraCode: "CAM-01",
+              locationName: "Kopi Senja — Area Parkir Depan",
+              status: "REC",
+              timestampLabel: "26/11/2026 21:08:14",
+              mediaUrl: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&q=80",
+              mediaType: "image",
+              nightVision: true,
+              caption: "Terlihat mobil sedan hitam parkir di seberang kafe pukul 21:06.",
+              isLocked: false,
+              lockPin: "",
+              order: 0,
+            },
+            {
+              cameraCode: "CAM-02",
+              locationName: "Lorong Belakang Kafe",
+              status: "OFFLINE",
+              timestampLabel: "26/11/2026 21:27:00",
+              mediaUrl: "",
+              mediaType: "image",
+              nightVision: true,
+              caption: "Sinyal kamera terputus mendadak tepat setelah Yuni meninggalkan meja.",
+              isLocked: false,
+              lockPin: "",
+              order: 1,
+            },
+          ],
+        },
       },
     });
   }

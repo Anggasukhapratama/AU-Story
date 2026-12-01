@@ -63,6 +63,7 @@ model Story {
   tweets            Tweet[]
   igPosts           IgPost[]
   voiceMemos        VoiceMemo[]
+  cctvCameras       CctvCamera[]
 }
 
 model LockNotification {
@@ -187,4 +188,21 @@ model VoiceMemo {
   audioUrl      String @default("")
   transcript    String @default("")
   order         Int    @default(0)
+}
+
+model CctvCamera {
+  id             String  @id @default(cuid())
+  storyId        String
+  story          Story   @relation(fields: [storyId], references: [id], onDelete: Cascade)
+  cameraCode     String  @default("CAM-01")
+  locationName   String
+  status         String  @default("REC") // REC, LIVE, OFFLINE
+  timestampLabel String  @default("26/11/2026 21:08:14")
+  mediaUrl       String  @default("")
+  mediaType      String  @default("image") // image, video
+  nightVision    Boolean @default(true)
+  caption        String  @default("")
+  isLocked       Boolean @default(false)
+  lockPin        String  @default("")
+  order          Int     @default(0)
 }

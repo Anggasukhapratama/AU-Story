@@ -31,6 +31,7 @@ export default async function StoryViewerPage({
       tweets: { orderBy: { order: "asc" } },
       igPosts: { orderBy: { order: "asc" } },
       voiceMemos: { orderBy: { order: "asc" } },
+      cctvCameras: { orderBy: { order: "asc" } },
     },
   });
 
